@@ -121,6 +121,11 @@ FILES:${PN} += " \
 # "from mojo.paths import (...)", a pure-Python dependency that on-target
 # testing showed is otherwise missing (ModuleNotFoundError: No module named
 # 'mojo').
+#
+# python3-profile is the same class of gap, found the same way: max.nn imports
+# cProfile, which oe-core ships in python3-profile (see the "profile" section of
+# python3-manifest.json), so "import max.nn" raised ModuleNotFoundError for
+# 'cProfile' on an image that had every other dependency below.
 RDEPENDS:${PN} += " \
     max-core \
     mojo-compiler \
@@ -129,6 +134,7 @@ RDEPENDS:${PN} += " \
     python3-click \
     python3-msgspec \
     python3-numpy \
+    python3-profile \
     python3-psutil \
     python3-rich \
     python3-typing-extensions \
