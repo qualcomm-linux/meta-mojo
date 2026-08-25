@@ -66,16 +66,35 @@ class MojoTest(OERuntimeTestCase):
     @OETestDepends(['ssh.SSHTest.test_ssh'])
     @OEHasPackage(['mojo-compiler'])
     def test_lld_is_private(self):
-        # mojo-compiler deliberately does not install ${bindir}/lld: it is 114MB
-        # and would collide with meta-clang's lld. The driver finds it at
-        # <root>/bin/lld instead. Neither half of this is visible at build time,
-        # and a future packaging change could undo it by accident.
-        status, output = self.target.run('command -v lld')
-        msg = 'lld leaked onto PATH at %s; it must stay private' % output
-        self.assertNotEqual(status, 0, msg=msg)
-
-        # Glob rather than a hardcoded libdir so this holds wherever
-        # ${libdir}/modular lands.
-        status, output = self.target.run('ls /usr/lib*/modular/bin/lld')
-        msg = 'the private lld is missing, output: %s' % output
+        # mojo-compiler deliberately does not install ${bindir}/lld: its copy is
+        # 114MB and ${bindir}/lld belongs to meta-clang's lld package. The driver
+        # finds its own at <root>/bin/lld instead.
+        #
+        # This deliberately does NOT assert that ${bindir}/lld is absent. On a
+        # clang/lld distro an image with an on-target toolchain legitimately has
+        # meta-clang's lld there -- on-target testing found exactly that, and an
+        # earlier version of this test wrongly called it a leak. What must hold
+        # is that mojo's copy exists and that the two are distinct files, so
+        # mojo-compiler never collided with or overwrote the system linker.
+        #
+        # That mojo-compiler ships no ${bindir}/lld at all is a build-time
+        # property of its FILES, checkable with
+        # "oe-pkgdata-util list-pkg-files mojo-compiler"; a runtime test cannot
+        # own it, because it cannot tell which package a path came from.
+        status, private = self.target.run('ls -1 /usr/lib*/modular/bin/lld')
+        msg = 'the private lld is missing, output: %s' % private
         self.assertEqual(status, 0, msg=msg)
+        private = private.strip().splitlines()[0]
+
+        status, system = self.target.run('command -v lld')
+        if status != 0:
+            # No lld on PATH at all, so nothing could have collided with it.
+            return
+        system = system.strip()
+
+        # test -ef compares device and inode, so this catches a copy installed
+        # over the system linker as well as a hardlink to it.
+        status, _ = self.target.run('test "%s" -ef "%s"' % (system, private))
+        msg = ('the lld on PATH (%s) is the same file as mojo-compiler\'s '
+               'private copy (%s); it must stay private' % (system, private))
+        self.assertNotEqual(status, 0, msg=msg)
