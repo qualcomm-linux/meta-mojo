@@ -1,0 +1,4 @@
+# oeqa imports the runtime test module during testimage, which leaves bytecode
+# behind in the layer.
+__pycache__/
+*.py[co]
