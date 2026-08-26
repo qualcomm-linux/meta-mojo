@@ -8,23 +8,12 @@ require recipes-core/images/core-image-base.bb
 
 LICENSE_FLAGS = "modular-community-license"
 
-# Mirrors modular-common.inc, including why musl and x32 are separate
-# overrides: COMPATIBLE_HOST is re.match()-ed and unanchored, so
-# "x86_64-poky-linux-gnux32" would otherwise match and land 64-bit wheels in a
-# 32-bit-pointer rootfs. Unlike packagegroup-mojo this recipe is not allarch --
-# image.bbclass sets PACKAGE_ARCH to MACHINE_ARCH -- so the check works here.
 COMPATIBLE_HOST = "(x86_64|aarch64).*-linux"
 COMPATIBLE_HOST:libc-musl = "null"
 COMPATIBLE_HOST:linux-gnux32 = "null"
 
 IMAGE_INSTALL += "packagegroup-mojo"
 
-# testimage drives the target over ssh and logs in as root. Set here rather
-# than relying on the distro's EXTRA_IMAGE_FEATURES so this image is testable
-# under any distro configuration. Spelled out individually because
-# "debug-tweaks" is no longer a valid image feature -- image.bbclass lists these
-# four in IMAGE_FEATURES[validitems] instead. Appropriate for a sample and test
-# image; do not copy into a production image.
 IMAGE_FEATURES += " \
     ssh-server-dropbear \
     allow-empty-password \
@@ -41,6 +30,24 @@ IMAGE_ROOTFS_EXTRA_SPACE = "2097152"
 # qemuboot.bbclass defaults to "-m 256". The mojo driver alone is a 139MB
 # binary and "mojo build" needs considerably more than that.
 QB_MEM = "-m 4096"
+
+# The Modular aarch64 wheels are not baseline-ARMv8.0-A binaries. The mojo
+# driver contains ~30,700 LDAPR/LDAPRB (FEAT_LRCPC, ARMv8.3-A), ~4,600 LSE
+# atomics (ARMv8.1-A) and 532 UDOT (ARMv8.2-A dotprod) sites. qemuarm64 sets
+# QB_CPU = "-cpu cortex-a57", which is ARMv8.0-A, so the driver dies with SIGILL
+# before printing anything -- "Illegal instruction (core dumped)" from even
+# "mojo --help".
+#
+# cortex-a76 is the oldest qemu CPU model verified to run it. ARMv8.2-A on its
+# own is not sufficient: a64fx is ARMv8.2-A but has no FEAT_LRCPC and still
+# faults, so LDAPR is the binding constraint. neoverse-n1 and "max" also work;
+# use "-cpu max" if a future wheel raises the requirement again.
+#
+# This is set on the image rather than in the machine configuration because it
+# is a property of the binaries this image installs, not of qemuarm64.
+# QB_CPU_KVM is deliberately left alone: it is "-cpu host", so under KVM the
+# requirement becomes one on the physical CPU, which no setting here can change.
+QB_CPU:aarch64 = "-cpu cortex-a76"
 
 # Replaces BASICTESTSUITE. ping and ssh are not optional extras:
 # ssh.SSHTest.test_ssh declares OETestDepends on ping.PingTest.test_ping, and

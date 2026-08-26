@@ -46,6 +46,32 @@ x86-64 and aarch64, glibc only. Upstream publishes `manylinux_2_34` wheels for
 those two architectures and nothing else; musl and the x32 ABI are excluded
 explicitly.
 
+### The binaries need more than a baseline CPU
+
+The `manylinux` tag is misleading. These wheels are compiled for raised ISA
+baselines, measured by disassembling the `mojo` driver:
+
+| Arch | Minimum | Evidence |
+| --- | --- | --- |
+| aarch64 | ARMv8.2-A **plus FEAT_LRCPC and dotprod** — Cortex-A76 / Neoverse-N1 and newer | ~30,700 `LDAPR`, ~4,600 LSE atomics, 532 `UDOT` |
+| x86-64 | about `x86-64-v3` | 45,599 inline BMI1/BMI2 sites |
+
+`COMPATIBLE_HOST` cannot express this — it matches architecture, not CPU
+features — so a too-old CPU is not caught at build time. The rootfs builds and
+installs cleanly and then `mojo` dies with `Illegal instruction (core dumped)`
+on its first instruction, which reads like a corrupt binary rather than an
+unsupported CPU.
+
+For aarch64, "ARMv8.2-A" alone is not a sufficient description: `a64fx` is
+ARMv8.2-A but lacks `FEAT_LRCPC` and still faults, while `cortex-a76` and
+`neoverse-n1` run. `LDAPR` is the binding constraint. This is what an upstream
+build targeting Neoverse-N1 (AWS Graviton2) looks like.
+
+This is why `mojo-image` sets `QB_CPU:aarch64 = "-cpu cortex-a76"`: qemuarm64
+defaults to `-cpu cortex-a57`, which is ARMv8.0-A and cannot run the driver at
+all. Real aarch64 hardware must genuinely be Cortex-A76-class or newer; since
+there is no source, there is nothing to rebuild for an older part.
+
 ## Contents
 
 | Recipe | What it is |
