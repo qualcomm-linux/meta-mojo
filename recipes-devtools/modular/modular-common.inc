@@ -26,6 +26,36 @@ MODULAR_ROOT = "${libdir}/modular"
 COMPATIBLE_HOST = "(x86_64|aarch64).*-linux"
 COMPATIBLE_HOST:libc-musl = "null"
 
+# These wheels are NOT baseline-ISA binaries, despite the manylinux tag, and
+# COMPATIBLE_HOST cannot express what they actually need: it matches on
+# architecture, not on CPU features. Measured by disassembling the mojo driver:
+#
+#   aarch64 -- needs ARMv8.2-A *plus* FEAT_LRCPC and dotprod. ~30,700
+#     LDAPR/LDAPRB (FEAT_LRCPC, ARMv8.3-A), ~4,600 LSE atomics (ARMv8.1-A) and
+#     532 UDOT (ARMv8.2-A) sites. Verified under qemu: cortex-a57, cortex-a72
+#     and a64fx all die with SIGILL, cortex-a76 and neoverse-n1 run. a64fx is
+#     the informative case -- it is ARMv8.2-A but lacks FEAT_LRCPC -- so LDAPR
+#     is the binding constraint and "ARMv8.2-A" alone is not a sufficient
+#     description. Consistent with an upstream build targeting Neoverse-N1
+#     (AWS Graviton2).
+#
+#   x86-64 -- needs roughly x86-64-v3. 45,599 BMI1/BMI2 sites (SHLX, SARX,
+#     ANDN, BZHI, TZCNT and friends) are inline codegen rather than
+#     runtime-dispatched, so a baseline x86-64 or x86-64-v2 CPU would fault the
+#     same way. The 7 AVX-512 mask-register sites are few enough to be
+#     runtime-gated, and this distro's x86-64-v3 tune runs the binaries fine.
+#
+# Consequences worth knowing before deploying this stack:
+#   - A target whose CPU predates the above cannot run these binaries at all,
+#     and nothing in this layer can fix it -- there is no source to rebuild.
+#   - The failure mode is SIGILL ("Illegal instruction (core dumped)") at the
+#     first affected instruction, which for the aarch64 driver is immediate, so
+#     it looks like a corrupt binary rather than an unsupported CPU.
+#   - It is not detectable at build time: the tune the rest of the rootfs is
+#     compiled for says nothing about what a prebuilt vendor blob requires.
+#
+# mojo-image raises QB_CPU on aarch64 for exactly this reason; see that recipe.
+
 # COMPATIBLE_HOST is re.match()-ed against HOST_SYS, so the pattern above is
 # not anchored to the end and also accepts the x32 ABI: TARGET_ARCH there is
 # still x86_64 (only TARGET_OS gains the -gnux32 suffix), so HOST_SYS is
