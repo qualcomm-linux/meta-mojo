@@ -1,9 +1,31 @@
 # Shared settings for the prebuilt Modular Platform packages.
 #
-# Modular publishes no source for the Mojo compiler or the MAX engine: the
-# upstream Bazel build downloads prebuilt wheels (see
-# bazel/modular_wheel_repository.bzl). Every recipe that requires this file
-# therefore repackages proprietary prebuilt binaries.
+# The Mojo *compiler* source (parser, elaborator, KGEN/MLIR dialects, LLVM
+# codegen -- modular/modular's Mojo/lib and Mojo/tools/mojo) went Apache-2.0
+# on 2026-08-18 ("Mojo is now open source!", announced at ModCon; Modular
+# 26.6 opened it to external contributions). That does not change what this
+# layer does, for two independent reasons:
+#
+#   1. The wheel these recipes actually fetch is a separate artifact from the
+#      repo source and is still published under the proprietary Modular MAX
+#      Community License -- confirmed against mojo-compiler 1.1.0's own PyPI
+#      metadata. Open-sourcing compiler *development* did not relicense the
+#      binary *release*.
+#   2. Modular's own build compiles that source by vendoring and building
+#      LLVM/MLIR from scratch via Bazel (bazel/public-patches/llvm_source.bzl,
+#      llvm_project.bzl) and registers toolchains only for linux_x86_64,
+#      linux_aarch64 and macos_arm64 as native hosts -- there is no
+#      documented path to cross-compile it against an arbitrary Yocto target
+#      sysroot. Doing that properly would mean bootstrapping a new
+#      LLVM-scale cross-toolchain recipe, not upgrading this one.
+#
+# The MAX *engine* (libmax.so and everything max-core/python3-max ship) has
+# not been open-sourced at all -- no announcement, and
+# bazel/modular_wheel_repository.bzl's own BUILD.bazel template still pulls
+# max/_core.*, max/_mlir/** and everything under modular/** from the closed
+# wheel. So max-core and python3-max have no source option, and mojo-compiler
+# has one only on paper. Every recipe that requires this file therefore still
+# repackages a prebuilt, proprietarily-licensed binary.
 
 HOMEPAGE = "https://www.modular.com/"
 
