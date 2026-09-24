@@ -16,7 +16,7 @@ require modular-common.inc
 # copies. Checksummed here alongside LICENSE so do_populate_lic records and
 # ships it in the license manifest.
 LIC_FILES_CHKSUM = " \
-    file://max-${PV}.dist-info/LICENSE;md5=98506805f804b9e5a46d9c84d6830e3b \
+    file://max-${PV}.dist-info/LICENSE;md5=34248e8d0cf7e9f966ace83e8acb25c2 \
     file://max-${PV}.dist-info/Third-Party-Notices;md5=da7c567a039020c03216d8f34bc2f642 \
 "
 
@@ -45,11 +45,11 @@ python () {
 }
 
 SRC_URI = ""
-SRC_URI:append:x86-64 = " https://files.pythonhosted.org/packages/62/57/e8d751e096139eafdc4a4e90bbe7ee8c08f946b046a5f989f9f2b39ac1ca/max-${PV}-${MAX_PYTHON_ABI}-${MAX_PYTHON_ABI}-manylinux_2_34_x86_64.whl;downloadfilename=max-${PV}-x86_64.zip;name=max-x86-64"
-SRC_URI[max-x86-64.sha256sum] = "41bd1cd5acb130bde205fbaec3250a4638c7dc0295a9e55d4fdaab09e9e88bc4"
+SRC_URI:append:x86-64 = " https://files.pythonhosted.org/packages/7a/e7/c3c20469bfd460d5373a2b51209faff09191a4a9683fbc7facfd96c94838/max-${PV}-${MAX_PYTHON_ABI}-${MAX_PYTHON_ABI}-manylinux_2_34_x86_64.whl;downloadfilename=max-${PV}-x86_64.zip;name=max-x86-64"
+SRC_URI[max-x86-64.sha256sum] = "64a51f54d0679f05eeb9ca361174c7d241806e669a6c6727437e15c6bdfb0403"
 
-SRC_URI:append:aarch64 = " https://files.pythonhosted.org/packages/1a/d8/02d3f64839cb4284c1f2a19d8ffc9801265f6e4ec64558d413567adf94ea/max-${PV}-${MAX_PYTHON_ABI}-${MAX_PYTHON_ABI}-manylinux_2_34_aarch64.whl;downloadfilename=max-${PV}-aarch64.zip;name=max-aarch64"
-SRC_URI[max-aarch64.sha256sum] = "9f025e09863262fee0925864040600743b59d2314c44c385d9a5cd2aea8f9b41"
+SRC_URI:append:aarch64 = " https://files.pythonhosted.org/packages/49/98/d11726f0570acc397267914f824e087995f321490e56720a14c6674de18e/max-${PV}-${MAX_PYTHON_ABI}-${MAX_PYTHON_ABI}-manylinux_2_34_aarch64.whl;downloadfilename=max-${PV}-aarch64.zip;name=max-aarch64"
+SRC_URI[max-aarch64.sha256sum] = "5e0554e13aa67ea5b6084872ea5ad5e8c21b85dd96b8357e2a04b0cd30d6d255"
 
 # All SRC_URI entries above are hash-path files.pythonhosted.org URLs, which
 # devtool's default upstream check cannot follow, so it reports

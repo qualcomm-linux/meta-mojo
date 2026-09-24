@@ -14,19 +14,19 @@ require modular-common.inc
 # extras excluded in do_install below, max-shmem-libs is not packaged here.
 # This is simply the license checksum for whichever wheel this arch actually
 # fetches, so it must be split per arch rather than shared.
-LIC_FILES_CHKSUM:x86-64  = "file://max_core-${PV}.dist-info/METADATA;md5=231b9ad6fcbc4a0d4e4b2288a371c333"
-LIC_FILES_CHKSUM:aarch64 = "file://max_core-${PV}.dist-info/METADATA;md5=2413f304b0be1861cac15f5e01785908"
+LIC_FILES_CHKSUM:x86-64  = "file://max_core-${PV}.dist-info/METADATA;md5=0d94b8ba80f74a8a79b237dc0678100c"
+LIC_FILES_CHKSUM:aarch64 = "file://max_core-${PV}.dist-info/METADATA;md5=f62485bb5f297018c9d125e3d3934865"
 
 SRC_URI = " \
-    https://files.pythonhosted.org/packages/57/ea/e942472029ecd8058a790663ddaaab3ec4f06c4438da52031dd59fdd18d4/max_mojo_libs-${PV}-py3-none-any.whl;downloadfilename=max_mojo_libs-${PV}-any.zip;name=maxmojolibs \
+    https://files.pythonhosted.org/packages/0d/a8/adbad0b5b2328fa674c3f40c8116778eccbdd77ed64cd5c2ea4c0fcb9689/max_mojo_libs-${PV}-py3-none-any.whl;downloadfilename=max_mojo_libs-${PV}-any.zip;name=maxmojolibs \
 "
-SRC_URI[maxmojolibs.sha256sum] = "568f5c16c42876ae7dfe19120795300e9d4d561801b88d4039bd0d09a4066e74"
+SRC_URI[maxmojolibs.sha256sum] = "7880630afbfb544bd66cf7ab725f5e7b91fcaac02c7e4c9a74a877eba1546e2b"
 
-SRC_URI:append:x86-64 = " https://files.pythonhosted.org/packages/6b/10/c6d6e504cf5a89861691f0efd4e7f281291d90fd16ac767cd4a0ae1148bf/max_core-${PV}-py3-none-manylinux_2_34_x86_64.whl;downloadfilename=max_core-${PV}-x86_64.zip;name=core-x86-64"
-SRC_URI[core-x86-64.sha256sum] = "cfaaff7f5dd958fac2de81bb4c44bfb0168428bdd4b40f89e40acf6a5474b448"
+SRC_URI:append:x86-64 = " https://files.pythonhosted.org/packages/ca/a8/2a97b86145d44fda3fe5d21d535ecdf0800e97e501521e946f626105742b/max_core-${PV}-py3-none-manylinux_2_34_x86_64.whl;downloadfilename=max_core-${PV}-x86_64.zip;name=core-x86-64"
+SRC_URI[core-x86-64.sha256sum] = "294ba53f7ffa73368d53d5ffdbe0a891da87265e92c095c05877ea3bc70bc471"
 
-SRC_URI:append:aarch64 = " https://files.pythonhosted.org/packages/5a/53/51e6ff16f19c9d7181e5ef338ed3ae76f13ae102c62fbe573d6866c7227f/max_core-${PV}-py3-none-manylinux_2_34_aarch64.whl;downloadfilename=max_core-${PV}-aarch64.zip;name=core-aarch64"
-SRC_URI[core-aarch64.sha256sum] = "2438a6342d0ea70406e24834eed9335eae3c0154d40fdb7e14aae6f190915e16"
+SRC_URI:append:aarch64 = " https://files.pythonhosted.org/packages/c4/2b/561d48b8b18a7326ef0279e1d2e781b5ef47c8301c0f0089fa538941df0e/max_core-${PV}-py3-none-manylinux_2_34_aarch64.whl;downloadfilename=max_core-${PV}-aarch64.zip;name=core-aarch64"
+SRC_URI[core-aarch64.sha256sum] = "3b6af25b249f9bdb0646255baaa9f21b4e9f0eb96b1b951da146c503b66294d5"
 
 # All SRC_URI entries above are hash-path files.pythonhosted.org URLs, which
 # devtool's default upstream check cannot follow, so it reports
@@ -58,12 +58,18 @@ do_install() {
     # unavailable. Restore any of them if a layer starts providing its library.
     #   libplugin_LIBFABRIC.so needs libfabric.so.1 — no recipe in any layer here
     #   rocm-uccl/ needs libamdhip64.so.7 (ROCm HIP) — no provider anywhere here
-    #   rocm-verbs/libplugin_UCX.so needs libibverbs.so.1 — rdma-core provides it,
-    #   but that lives in meta-networking, which depends on meta-oe; depending on
-    #   it from here would invert the layer order
+    #   rocm-verbs/libplugin_UCX.so and cuda-verbs/libplugin_UCX.so (new in
+    #   26.6.0) both need libibverbs.so.1 — rdma-core provides it, but that
+    #   lives in meta-networking, which depends on meta-oe; depending on it
+    #   from here would invert the layer order
+    #
+    # nixl/rocm/libplugin_UCX.so (also new in 26.6.0) is NOT removed: verified
+    # via readelf -d it needs only libc/libm/libstdc++/libgcc_s, so it carries
+    # no unresolvable dependency and is safe to ship as-is.
     rm -f ${D}${MODULAR_ROOT}/lib/nixl/cuda/libplugin_LIBFABRIC.so
     rm -rf ${D}${MODULAR_ROOT}/lib/nixl/rocm-uccl
     rm -rf ${D}${MODULAR_ROOT}/lib/nixl/rocm-verbs
+    rm -rf ${D}${MODULAR_ROOT}/lib/nixl/cuda-verbs
 }
 
 # Insert before ${PN} so the -gpu and -nixl globs claim their files first, while
@@ -98,6 +104,13 @@ RDEPENDS:${PN}-nixl += "${PN}"
 # The _cublas/_cudnn/_cufft/_rocblas/_miopen .mojoc bindings stay here rather
 # than in -gpu: they are Mojo import libraries in the shared import directory,
 # only ~1.2MB in total, and moving them would break mojo imports.
+#
+# libmax_profiler_shim.so (new in 26.6.0, ~9KB on both arches) also lands here
+# automatically via this catch-all glob rather than in -gpu: readelf -d shows
+# it needs only libc/libm/libstdc++/libgcc_s, and it dlopens
+# libnvToolsExt.so/librocprofiler-sdk-roctx.so/libroctx64.so at runtime,
+# no-oping with a logged message if none are present, so it carries no GPU
+# dependency of its own and is not referenced by name from libmax.so.
 FILES:${PN} = "${MODULAR_ROOT}"
 
 # already-stripped skips for -gpu/-nixl are deliberately NOT declared here:
