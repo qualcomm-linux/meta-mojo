@@ -2,8 +2,11 @@ SUMMARY = "Mojo programming language compiler (prebuilt)"
 DESCRIPTION = "The Mojo compiler driver, its bundled lld linker and the \
 precompiled Mojo standard library. Mojo is a systems programming language \
 combining Python syntax with systems programming and metaprogramming \
-features. Modular ships the compiler only as a prebuilt binary, so this \
-recipe repackages the upstream wheels rather than building from source. \
+features. The compiler's own source went Apache-2.0 in modular/modular on \
+2026-08-18, but this recipe still repackages the upstream prebuilt wheels: \
+the wheel is a separately-licensed release artifact (still proprietary; see \
+modular-common.inc), and upstream's Bazel build only supports host-native \
+compilation, with no path to cross-compile it for a Yocto target sysroot. \
 Compiling Mojo source on the target additionally requires target \
 development libraries for the bundled lld to link against \
 (packagegroup-core-buildessential; glibc-dev and libgcc-dev alone are not \
@@ -16,7 +19,7 @@ require modular-common.inc
 
 inherit python3-dir
 
-LIC_FILES_CHKSUM = "file://mojo_compiler-${PV}.dist-info/METADATA;md5=b9ce1faface183511833125b99f59ed4"
+LIC_FILES_CHKSUM = "file://mojo_compiler-${PV}.dist-info/METADATA;md5=1378cbd57a4ad803dfa3bb57dcd540b8"
 
 # The manylinux wheels hardcode PT_INTERP = /lib64/ld-linux-x86-64.so.2, but
 # this distro enables usrmerge, so /lib64 does not exist and the loader lives
@@ -32,7 +35,7 @@ MODULAR_LOADER:aarch64 = "ld-linux-aarch64.so.1"
 MODULAR_LOADER ?= ""
 
 # Arch-independent companion wheel holding the precompiled stdlib.
-MOJO_LIBS_PV = "1.0.0"
+MOJO_LIBS_PV = "1.1.0"
 
 # bitbake decides how to unpack from the local filename and has no .whl case
 # (fetch2/__init__.py only matches .zip and .jar), so each wheel is downloaded
@@ -41,18 +44,18 @@ MOJO_LIBS_PV = "1.0.0"
 # do_unpack[depends] for any local filename ending .zip or .jar, so
 # unzip-native is staged rather than relying on a host tool.
 SRC_URI = " \
-    https://files.pythonhosted.org/packages/54/99/ea401ff1db56a4af8607283b95627e01b986fc67f510715b07f100118105/mojo_compiler_mojo_libs-${MOJO_LIBS_PV}-py3-none-any.whl;downloadfilename=mojo_compiler_mojo_libs-${MOJO_LIBS_PV}-any.zip;name=mojolibs \
+    https://files.pythonhosted.org/packages/83/8d/4fb2147d140b6ea688f6d256b3119d6554a3d50095d802f01bf24234bd7d/mojo_compiler_mojo_libs-${MOJO_LIBS_PV}-py3-none-any.whl;downloadfilename=mojo_compiler_mojo_libs-${MOJO_LIBS_PV}-any.zip;name=mojolibs \
     file://mojo-wrapper.sh \
 "
-SRC_URI[mojolibs.sha256sum] = "20a92e37ecbd19e2dbb1a525612a8de4c9f266f5536def55c5e2b0786320e8b3"
+SRC_URI[mojolibs.sha256sum] = "dd8c5382e27fe5c1ffe0834d267f549abbffee35bf1a8d605cf24252ff95a2e6"
 
 # Per-arch wheels. Each uses its own name= so it can carry its own checksum
 # flag, and its own downloadfilename to avoid colliding in DL_DIR.
-SRC_URI:append:x86-64 = " https://files.pythonhosted.org/packages/f0/5f/f38fefe327d1c81e28def69c4a52ae4f75e389cb6e613a2c04ca8d68d582/mojo_compiler-${PV}-py3-none-manylinux_2_34_x86_64.whl;downloadfilename=mojo_compiler-${PV}-x86_64.zip;name=compiler-x86-64"
-SRC_URI[compiler-x86-64.sha256sum] = "e9e60f9638e69ca0f4be7292468523fc98a143f58dbf9024f60ed68b874a867e"
+SRC_URI:append:x86-64 = " https://files.pythonhosted.org/packages/e8/5e/31522e5336d63ab0fad18980cccf6c5cc2085c1a041ea3723eb916a17c08/mojo_compiler-${PV}-py3-none-manylinux_2_34_x86_64.whl;downloadfilename=mojo_compiler-${PV}-x86_64.zip;name=compiler-x86-64"
+SRC_URI[compiler-x86-64.sha256sum] = "b47442278eb39705075f23d058b38a364bd68bdaa542ad514c187cee633beab7"
 
-SRC_URI:append:aarch64 = " https://files.pythonhosted.org/packages/a5/f9/cbfe2bf947d0926ad57599513d898f1e02ee0c60af1253b779ecaa810235/mojo_compiler-${PV}-py3-none-manylinux_2_34_aarch64.whl;downloadfilename=mojo_compiler-${PV}-aarch64.zip;name=compiler-aarch64"
-SRC_URI[compiler-aarch64.sha256sum] = "3ae3eb0c58a8956f542e324f736866df0ae2f9f875e8a279cbeea961ec4e9ee8"
+SRC_URI:append:aarch64 = " https://files.pythonhosted.org/packages/67/1c/2c93f967615e3581b124b1b5f4af29913994199e8741736d9c08ed3d9f13/mojo_compiler-${PV}-py3-none-manylinux_2_34_aarch64.whl;downloadfilename=mojo_compiler-${PV}-aarch64.zip;name=compiler-aarch64"
+SRC_URI[compiler-aarch64.sha256sum] = "14ed7fe3570e1374a88bc8aa93dc4e9c519ea28e7f8d731ae4bf1c468d8179ec"
 
 # All SRC_URI entries above are hash-path files.pythonhosted.org URLs, which
 # devtool's default upstream check cannot follow, so it reports
@@ -77,7 +80,7 @@ do_install() {
     # reports "mojo: not found" — ENOENT for the missing interpreter, not the file.
     # The .so files carry no PT_INTERP and need nothing.
     if [ -z "${MODULAR_LOADER}" ]; then
-        bbfatal "mojo-compiler: no MODULAR_LOADER mapping for TRANSLATED_TARGET_ARCH '${TRANSLATED_TARGET_ARCH}'; add a MODULAR_LOADER:<arch> override in mojo-compiler_1.0.0.bb"
+        bbfatal "mojo-compiler: no MODULAR_LOADER mapping for TRANSLATED_TARGET_ARCH '${TRANSLATED_TARGET_ARCH}'; add a MODULAR_LOADER:<arch> override in mojo-compiler_1.1.0.bb"
     fi
     for b in mojo lld modular-crashpad-handler; do
         patchelf --set-interpreter ${base_libdir}/${MODULAR_LOADER} \
