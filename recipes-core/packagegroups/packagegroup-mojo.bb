@@ -57,3 +57,5 @@ RDEPENDS:packagegroup-mojo-toolchain = " \
 # that wheel ships no libnixl.so and no lib/nixl/, so the package is empty and
 # never created, and a group naming it would need arch gating to avoid breaking
 # aarch64 builds. The recipes already provide the split for images that want it.
+
+COMPATIBLE_HOST:libc-musl = "null"
