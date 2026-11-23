@@ -17,7 +17,7 @@ require modular-common.inc
 # ships it in the license manifest.
 LIC_FILES_CHKSUM = " \
     file://max-${PV}.dist-info/LICENSE;md5=34248e8d0cf7e9f966ace83e8acb25c2 \
-    file://max-${PV}.dist-info/Third-Party-Notices;md5=da7c567a039020c03216d8f34bc2f642 \
+    file://max-${PV}.dist-info/Third-Party-Notices;md5=6480177cea174212086d0ab758017a13 \
 "
 
 inherit python3-dir
@@ -45,11 +45,11 @@ python () {
 }
 
 SRC_URI = ""
-SRC_URI:append:x86-64 = " https://files.pythonhosted.org/packages/7a/e7/c3c20469bfd460d5373a2b51209faff09191a4a9683fbc7facfd96c94838/max-${PV}-${MAX_PYTHON_ABI}-${MAX_PYTHON_ABI}-manylinux_2_34_x86_64.whl;downloadfilename=max-${PV}-x86_64.zip;name=max-x86-64"
-SRC_URI[max-x86-64.sha256sum] = "64a51f54d0679f05eeb9ca361174c7d241806e669a6c6727437e15c6bdfb0403"
+SRC_URI:append:x86-64 = " https://files.pythonhosted.org/packages/3d/82/9bd4dcb806bf84a93f5ad9c1b24457a9d6c516de381fd72e9924560e9b4a/max-${PV}-${MAX_PYTHON_ABI}-${MAX_PYTHON_ABI}-manylinux_2_34_x86_64.whl;downloadfilename=max-${PV}-x86_64.zip;name=max-x86-64"
+SRC_URI[max-x86-64.sha256sum] = "3f07d019bc3fa9fea3d74ce763a151b4dcc60201e9689f42cb618c20f119d747"
 
-SRC_URI:append:aarch64 = " https://files.pythonhosted.org/packages/49/98/d11726f0570acc397267914f824e087995f321490e56720a14c6674de18e/max-${PV}-${MAX_PYTHON_ABI}-${MAX_PYTHON_ABI}-manylinux_2_34_aarch64.whl;downloadfilename=max-${PV}-aarch64.zip;name=max-aarch64"
-SRC_URI[max-aarch64.sha256sum] = "5e0554e13aa67ea5b6084872ea5ad5e8c21b85dd96b8357e2a04b0cd30d6d255"
+SRC_URI:append:aarch64 = " https://files.pythonhosted.org/packages/b4/80/4fdb65118e99e69e64f3048ff25bbffa7981e496d52dc2751b356d9d7043/max-${PV}-${MAX_PYTHON_ABI}-${MAX_PYTHON_ABI}-manylinux_2_34_aarch64.whl;downloadfilename=max-${PV}-aarch64.zip;name=max-aarch64"
+SRC_URI[max-aarch64.sha256sum] = "cb871ded9bda34c5e554c53fed4c7b41170166a4a87e73faccb8a6804292d8ee"
 
 # All SRC_URI entries above are hash-path files.pythonhosted.org URLs, which
 # devtool's default upstream check cannot follow, so it reports

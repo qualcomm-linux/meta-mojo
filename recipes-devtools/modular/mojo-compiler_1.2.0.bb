@@ -19,7 +19,7 @@ require modular-common.inc
 
 inherit python3-dir
 
-LIC_FILES_CHKSUM = "file://mojo_compiler-${PV}.dist-info/METADATA;md5=1378cbd57a4ad803dfa3bb57dcd540b8"
+LIC_FILES_CHKSUM = "file://mojo_compiler-${PV}.dist-info/METADATA;md5=96bf3ec4f44f23a599b987bca42b5b73"
 
 # The manylinux wheels hardcode PT_INTERP = /lib64/ld-linux-x86-64.so.2, but
 # this distro enables usrmerge, so /lib64 does not exist and the loader lives
@@ -35,7 +35,7 @@ MODULAR_LOADER:aarch64 = "ld-linux-aarch64.so.1"
 MODULAR_LOADER ?= ""
 
 # Arch-independent companion wheel holding the precompiled stdlib.
-MOJO_LIBS_PV = "1.1.0"
+MOJO_LIBS_PV = "1.2.0"
 
 # bitbake decides how to unpack from the local filename and has no .whl case
 # (fetch2/__init__.py only matches .zip and .jar), so each wheel is downloaded
@@ -44,18 +44,18 @@ MOJO_LIBS_PV = "1.1.0"
 # do_unpack[depends] for any local filename ending .zip or .jar, so
 # unzip-native is staged rather than relying on a host tool.
 SRC_URI = " \
-    https://files.pythonhosted.org/packages/83/8d/4fb2147d140b6ea688f6d256b3119d6554a3d50095d802f01bf24234bd7d/mojo_compiler_mojo_libs-${MOJO_LIBS_PV}-py3-none-any.whl;downloadfilename=mojo_compiler_mojo_libs-${MOJO_LIBS_PV}-any.zip;name=mojolibs \
+    https://files.pythonhosted.org/packages/3d/bb/9602cbee467102584721c700dda8033af67c3888c6c8edb6f66275c1df74/mojo_compiler_mojo_libs-${MOJO_LIBS_PV}-py3-none-any.whl;downloadfilename=mojo_compiler_mojo_libs-${MOJO_LIBS_PV}-any.zip;name=mojolibs \
     file://mojo-wrapper.sh \
 "
-SRC_URI[mojolibs.sha256sum] = "dd8c5382e27fe5c1ffe0834d267f549abbffee35bf1a8d605cf24252ff95a2e6"
+SRC_URI[mojolibs.sha256sum] = "3d631f7e798c11d0029c4a892ebae1f5742751fac0c526af74b45a8ae07c3acb"
 
 # Per-arch wheels. Each uses its own name= so it can carry its own checksum
 # flag, and its own downloadfilename to avoid colliding in DL_DIR.
-SRC_URI:append:x86-64 = " https://files.pythonhosted.org/packages/e8/5e/31522e5336d63ab0fad18980cccf6c5cc2085c1a041ea3723eb916a17c08/mojo_compiler-${PV}-py3-none-manylinux_2_34_x86_64.whl;downloadfilename=mojo_compiler-${PV}-x86_64.zip;name=compiler-x86-64"
-SRC_URI[compiler-x86-64.sha256sum] = "b47442278eb39705075f23d058b38a364bd68bdaa542ad514c187cee633beab7"
+SRC_URI:append:x86-64 = " https://files.pythonhosted.org/packages/54/8b/2758e8a2207793613d386f41e36f2bfd28837b157a659518c7b7474f7eb3/mojo_compiler-${PV}-py3-none-manylinux_2_34_x86_64.whl;downloadfilename=mojo_compiler-${PV}-x86_64.zip;name=compiler-x86-64"
+SRC_URI[compiler-x86-64.sha256sum] = "3ee34a3b26c6cccaa9523a0e8db8f67bea954497d782d97c9e61c3c4ecbdac7b"
 
-SRC_URI:append:aarch64 = " https://files.pythonhosted.org/packages/67/1c/2c93f967615e3581b124b1b5f4af29913994199e8741736d9c08ed3d9f13/mojo_compiler-${PV}-py3-none-manylinux_2_34_aarch64.whl;downloadfilename=mojo_compiler-${PV}-aarch64.zip;name=compiler-aarch64"
-SRC_URI[compiler-aarch64.sha256sum] = "14ed7fe3570e1374a88bc8aa93dc4e9c519ea28e7f8d731ae4bf1c468d8179ec"
+SRC_URI:append:aarch64 = " https://files.pythonhosted.org/packages/62/c6/c716f593f140abf9cf40dd44a1b6a4745ead22cd3fd03cc856b024e6c799/mojo_compiler-${PV}-py3-none-manylinux_2_34_aarch64.whl;downloadfilename=mojo_compiler-${PV}-aarch64.zip;name=compiler-aarch64"
+SRC_URI[compiler-aarch64.sha256sum] = "72d6f8321a50136945598ab4b9874e9980bd03103bf93545444b4448919e48c9"
 
 # All SRC_URI entries above are hash-path files.pythonhosted.org URLs, which
 # devtool's default upstream check cannot follow, so it reports
@@ -80,7 +80,7 @@ do_install() {
     # reports "mojo: not found" — ENOENT for the missing interpreter, not the file.
     # The .so files carry no PT_INTERP and need nothing.
     if [ -z "${MODULAR_LOADER}" ]; then
-        bbfatal "mojo-compiler: no MODULAR_LOADER mapping for TRANSLATED_TARGET_ARCH '${TRANSLATED_TARGET_ARCH}'; add a MODULAR_LOADER:<arch> override in mojo-compiler_1.1.0.bb"
+        bbfatal "mojo-compiler: no MODULAR_LOADER mapping for TRANSLATED_TARGET_ARCH '${TRANSLATED_TARGET_ARCH}'; add a MODULAR_LOADER:<arch> override in mojo-compiler_${PV}.bb"
     fi
     for b in mojo lld modular-crashpad-handler; do
         patchelf --set-interpreter ${base_libdir}/${MODULAR_LOADER} \
