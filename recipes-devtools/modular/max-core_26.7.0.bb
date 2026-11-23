@@ -7,26 +7,26 @@ building from source."
 
 require modular-common.inc
 
-# The x86_64 and aarch64 wheels ship byte-different dist-info/METADATA (306 vs
-# 268 bytes): the x86_64 METADATA carries one extra line,
-# "Requires-Dist: max-shmem-libs==26.5.0" (NVIDIA NVSHMEM bindings, x86_64
+# The x86_64 and aarch64 wheels ship byte-different dist-info/METADATA: the
+# x86_64 METADATA carries one extra line,
+# "Requires-Dist: max-shmem-libs==${PV}" (NVIDIA NVSHMEM bindings, x86_64
 # only), that the aarch64 METADATA lacks. Like the other NVIDIA/ROCm-only
 # extras excluded in do_install below, max-shmem-libs is not packaged here.
 # This is simply the license checksum for whichever wheel this arch actually
 # fetches, so it must be split per arch rather than shared.
-LIC_FILES_CHKSUM:x86-64  = "file://max_core-${PV}.dist-info/METADATA;md5=0d94b8ba80f74a8a79b237dc0678100c"
-LIC_FILES_CHKSUM:aarch64 = "file://max_core-${PV}.dist-info/METADATA;md5=f62485bb5f297018c9d125e3d3934865"
+LIC_FILES_CHKSUM:x86-64  = "file://max_core-${PV}.dist-info/METADATA;md5=b43308f72d0127922f0f9e885ef0a0c1"
+LIC_FILES_CHKSUM:aarch64 = "file://max_core-${PV}.dist-info/METADATA;md5=fe1ea86f955ebc454d1ba6dffdd0d2bf"
 
 SRC_URI = " \
-    https://files.pythonhosted.org/packages/0d/a8/adbad0b5b2328fa674c3f40c8116778eccbdd77ed64cd5c2ea4c0fcb9689/max_mojo_libs-${PV}-py3-none-any.whl;downloadfilename=max_mojo_libs-${PV}-any.zip;name=maxmojolibs \
+    https://files.pythonhosted.org/packages/17/90/0ba44cb7ea447591858118bb9a96a0c036ac5013d86e4bd8383f0940616a/max_mojo_libs-${PV}-py3-none-any.whl;downloadfilename=max_mojo_libs-${PV}-any.zip;name=maxmojolibs \
 "
-SRC_URI[maxmojolibs.sha256sum] = "7880630afbfb544bd66cf7ab725f5e7b91fcaac02c7e4c9a74a877eba1546e2b"
+SRC_URI[maxmojolibs.sha256sum] = "c9eeaef01a19565b8467da9c6b7cd57fa787759ce5954140b0e031d095c630b9"
 
-SRC_URI:append:x86-64 = " https://files.pythonhosted.org/packages/ca/a8/2a97b86145d44fda3fe5d21d535ecdf0800e97e501521e946f626105742b/max_core-${PV}-py3-none-manylinux_2_34_x86_64.whl;downloadfilename=max_core-${PV}-x86_64.zip;name=core-x86-64"
-SRC_URI[core-x86-64.sha256sum] = "294ba53f7ffa73368d53d5ffdbe0a891da87265e92c095c05877ea3bc70bc471"
+SRC_URI:append:x86-64 = " https://files.pythonhosted.org/packages/9e/c1/f39fe791b6fbb3cadaee5e7724dbfeb0a77ce93ff9e72c7910721388194b/max_core-${PV}-py3-none-manylinux_2_34_x86_64.whl;downloadfilename=max_core-${PV}-x86_64.zip;name=core-x86-64"
+SRC_URI[core-x86-64.sha256sum] = "59bd4c95b0e41ae1f006f65ab6e6270413b84a673b9ffc7fb6849eaf67c4119a"
 
-SRC_URI:append:aarch64 = " https://files.pythonhosted.org/packages/c4/2b/561d48b8b18a7326ef0279e1d2e781b5ef47c8301c0f0089fa538941df0e/max_core-${PV}-py3-none-manylinux_2_34_aarch64.whl;downloadfilename=max_core-${PV}-aarch64.zip;name=core-aarch64"
-SRC_URI[core-aarch64.sha256sum] = "3b6af25b249f9bdb0646255baaa9f21b4e9f0eb96b1b951da146c503b66294d5"
+SRC_URI:append:aarch64 = " https://files.pythonhosted.org/packages/9d/1b/a67463c6d75fdf63b23b13df1fb2ba643a02b7c6974554b5d09a6dac13da/max_core-${PV}-py3-none-manylinux_2_34_aarch64.whl;downloadfilename=max_core-${PV}-aarch64.zip;name=core-aarch64"
+SRC_URI[core-aarch64.sha256sum] = "f4a4c9551c40e1a6cecce2d6e97aef52985e7ad80170f342732cd5594946d0f2"
 
 # All SRC_URI entries above are hash-path files.pythonhosted.org URLs, which
 # devtool's default upstream check cannot follow, so it reports
@@ -59,7 +59,7 @@ do_install() {
     #   libplugin_LIBFABRIC.so needs libfabric.so.1 — no recipe in any layer here
     #   rocm-uccl/ needs libamdhip64.so.7 (ROCm HIP) — no provider anywhere here
     #   rocm-verbs/libplugin_UCX.so and cuda-verbs/libplugin_UCX.so (new in
-    #   26.6.0) both need libibverbs.so.1 — rdma-core provides it, but that
+    #   26.6.0) both need libibverbs.so.1 (and, since 26.7.0, libmlx5.so.1) — rdma-core provides it, but that
     #   lives in meta-networking, which depends on meta-oe; depending on it
     #   from here would invert the layer order
     #
@@ -104,6 +104,9 @@ RDEPENDS:${PN}-nixl += "${PN}"
 # The _cublas/_cudnn/_cufft/_rocblas/_miopen .mojoc bindings stay here rather
 # than in -gpu: they are Mojo import libraries in the shared import directory,
 # only ~1.2MB in total, and moving them would break mojo imports.
+#
+# libjemalloc_preload.so (new in 26.7.0) lands here the same way: readelf -d
+# shows it needs only libc/libm/libstdc++/libgcc_s.
 #
 # libmax_profiler_shim.so (new in 26.6.0, ~9KB on both arches) also lands here
 # automatically via this catch-all glob rather than in -gpu: readelf -d shows
