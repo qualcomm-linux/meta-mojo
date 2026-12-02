@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Qualcomm Innovation Center, Inc. All rights reserved.
+#
+# SPDX-License-Identifier: MIT
+
 # Checks that the MAX Python API works on target: that the subpackages
 # python3-max declares RDEPENDS for are importable, and that a real graph can be
 # constructed. meta-mojo's oeqa runtime test runs this, and it ships on

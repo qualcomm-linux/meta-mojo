@@ -1,3 +1,9 @@
+#
+# Copyright (c) 2026 Qualcomm Innovation Center, Inc. All rights reserved.
+#
+# SPDX-License-Identifier: MIT
+#
+
 # Minimal Mojo program for on-target smoke testing. meta-mojo's oeqa runtime
 # test compiles and runs this, and it ships on mojo-image so the same check can
 # be repeated by hand:

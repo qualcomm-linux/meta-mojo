@@ -1,4 +1,7 @@
 #!/bin/sh
+# Copyright (c) 2024-2026 Qualcomm Innovation Center, Inc. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 # The mojo driver does not locate its own assets. Run in-place without these
 # variables and it fails with "unable to locate module 'std'", even though
 # "mojo --version" still succeeds. Upstream's pip console script injects the
