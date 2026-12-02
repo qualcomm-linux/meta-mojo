@@ -2,3 +2,5 @@
 # behind in the layer.
 __pycache__/
 *.py[co]
+/*.patch
+/*.diff
