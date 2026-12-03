@@ -31,12 +31,7 @@ HOMEPAGE = "https://www.modular.com/"
 
 LICENSE = "LicenseRef-MAX-Platform-Software-License"
 
-# Deliberately not spelled "commercial_modular". license_flag_matches() appends
-# _${PN} and then tests progressive underscore-separated prefixes, so any flag
-# starting with "commercial" is satisfied by a bare "commercial" entry, which
-# many distros (including this one) already accept. This flag contains no
-# underscore, so only itself matches.
-LICENSE_FLAGS = "modular-community-license"
+require modular-license.inc
 
 # One shared prefix for every Modular wheel. The binaries resolve their
 # dependencies through $ORIGIN and $ORIGIN/../lib RPATHs, and the compiler and

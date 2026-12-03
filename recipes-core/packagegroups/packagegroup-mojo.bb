@@ -2,11 +2,10 @@ SUMMARY = "Modular Platform (Mojo compiler + MAX engine) packagegroups"
 
 # Carried here as well as on the individual recipes so that a build without the
 # opt-in is skipped at this recipe, with base.bbclass's restricted-license
-# message and the LICENSE_FLAGS_DETAILS pointer from conf/layer.conf. Without
-# it this parses cleanly and then fails at rootfs time with
-# "Nothing RPROVIDES 'mojo-compiler'". license.bbclass is in INHERIT_DISTRO, so
+# message and the LICENSE_FLAGS_DETAILS pointer. Without it this parses cleanly
+# and then fails at rootfs time with "Nothing RPROVIDES 'mojo-compiler'". license.bbclass is in INHERIT_DISTRO, so
 # packagegroups honour the flag like any other recipe.
-LICENSE_FLAGS = "modular-community-license"
+require recipes-devtools/modular/modular-license.inc
 
 inherit packagegroup
 

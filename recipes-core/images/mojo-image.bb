@@ -6,7 +6,7 @@ TEST_SUITES below is what verifies them."
 
 require recipes-core/images/core-image-base.bb
 
-LICENSE_FLAGS = "modular-community-license"
+require recipes-devtools/modular/modular-license.inc
 
 COMPATIBLE_HOST = "(x86_64|aarch64).*-linux"
 COMPATIBLE_HOST:libc-musl = "null"
