@@ -35,7 +35,8 @@ git -c advice.detachedHead=false -c init.defaultBranch=main clone --quiet --shar
 exec yocto-check-layer \
     meta-mojo \
     --no-auto \
-    --dependency "$WORK_DIR/openembedded-core/meta" \
-    --dependency "$WORK_DIR/meta-openembedded/meta-oe" \
-    --dependency "$WORK_DIR/meta-openembedded/meta-python" \
+    --dependency \
+        "$WORK_DIR/openembedded-core/meta" \
+        "$WORK_DIR/meta-openembedded/meta-oe" \
+        "$WORK_DIR/meta-openembedded/meta-python" \
     --no-auto-dependency
