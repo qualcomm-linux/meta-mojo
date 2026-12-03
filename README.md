@@ -126,3 +126,11 @@ inference should install `packagegroup-mojo-runtime` and skip the toolchain.
 `mojo-image` enables empty-root-password ssh login so the test harness can
 reach it. It is a sample and test image; do not copy that configuration into a
 production image.
+
+## Maintainer
+
+Khem Raj <khem.raj@oss.qualcomm.com>
+
+Send patches as pull requests to
+[qualcomm-linux/meta-mojo](https://github.com/qualcomm-linux/meta-mojo); see
+`CONTRIBUTING.md`.
