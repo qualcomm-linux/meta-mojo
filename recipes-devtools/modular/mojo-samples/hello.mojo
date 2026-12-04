@@ -14,7 +14,7 @@
 # succeeds even when the Mojo import path is unresolvable, and the bundled lld
 # needs a target libc, crt objects and a compiler driver to link against.
 #
-# "def main()" is the entry-point form verified against the 1.0.0 driver this
+# "def main()" is the entry-point form verified against the driver this
 # layer packages.
 
 def main():
