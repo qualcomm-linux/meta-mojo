@@ -11,8 +11,8 @@
 #
 # Only max, max.graph and max.nn are imported. max.pipelines and max.serve are on
 # disk but deliberately not importable: they need the wheel's "serve" and
-# "benchmark" pip extras, which python3-max does not satisfy. See the comment in
-# python3-max_26.5.0.bb.
+# "benchmark" pip extras, which python3-max does not satisfy. See the comment
+# in the python3-max recipe.
 #
 # The imports are worth checking in their own right, because two of the
 # dependencies they need are pure-Python and so derivable from no SONAME: max.graph
@@ -42,7 +42,7 @@ def check_imports():
 def check_graph():
     """Build a tiny graph, which exercises more than an import does.
 
-    Constructing a Graph initialises the MLIR context and the kernel library out
+    Constructing a Graph initializes the MLIR context and the kernel library out
     of max-core, so this fails if the engine's shared libraries or the Mojo
     kernel import path are not reachable, even when "import max.graph" succeeds.
     Uses the context-manager form from Graph's own docstring.

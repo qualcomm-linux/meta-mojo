@@ -34,7 +34,7 @@ local_conf_header:
     INHERIT += "buildhistory"
     INHERIT += "rm_work"
   diskmon: |
-    # Protect against disk fulling up and produce a clear error if that happens
+    # Protect against disk filling up and produce a clear error if that happens
     BB_DISKMON_DIRS ??= "\
       STOPTASKS,${TMPDIR},1G,100K \
       STOPTASKS,${DL_DIR},1G,100K \
