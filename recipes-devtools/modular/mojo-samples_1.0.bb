@@ -6,7 +6,7 @@ console."
 HOMEPAGE = "https://www.modular.com/"
 
 # This recipe's own files, unlike the rest of this layer, so it carries no
-# LICENSE_FLAGS and no Modular licence obligation.
+# LICENSE_FLAGS and no Modular license obligation.
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 
