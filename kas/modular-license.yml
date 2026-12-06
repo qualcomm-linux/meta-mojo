@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/siemens/kas/master/kas/schema-kas.json
+
+# Accepts the Modular Community License Terms in
+# licenses/LicenseRef-MAX-Platform-Software-License. Without this every Modular
+# recipe, packagegroup-mojo and mojo-image are skipped as restricted. Include it
+# only after reading those terms.
+
+header:
+  version: 14
+
+local_conf_header:
+  modular_license: |
+    LICENSE_FLAGS_ACCEPTED:append = " modular-community-license"
