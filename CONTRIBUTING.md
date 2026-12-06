@@ -35,8 +35,12 @@ not a local executable. Before opening or updating a PR, run the baseline
 OpenEmbedded build with `kas-container`:
 
 ```bash
-kas-container build kas/base.yml:kas/qemuarm64.yml
+kas-container build kas/base.yml:kas/qemuarm64.yml:kas/modular-license.yml
 ```
+
+`kas/modular-license.yml` accepts the Modular Community License Terms in
+`licenses/LicenseRef-MAX-Platform-Software-License`; read them first. Without
+that fragment the Modular recipes and `mojo-image` are skipped as restricted.
 
 Run the smallest relevant targeted validation in addition to the baseline
 build when your change affects a specific recipe or component.
