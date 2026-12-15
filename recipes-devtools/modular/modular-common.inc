@@ -92,13 +92,13 @@ S = "${UNPACKDIR}"
 # Without it the objdump call fails silently, package_do_shlibs collects zero
 # sonames, no shlib RDEPENDS are derived, and do_package_qa fails file-rdeps on
 # libc.so.6, libm.so.6, libgcc_s.so.1 and ld-linux.
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 # Ship the vendor binaries byte-for-byte. They arrive stripped, and splitting or
 # re-stripping them would only risk invalidating the vendor build.
 INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_SYSROOT_STRIP = "1"
+INHIBIT_SYSROOT_STRIP = True
 INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
 
 # The wheels are shipped pre-stripped, but this skip is currently inert:
