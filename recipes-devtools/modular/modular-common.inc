@@ -99,12 +99,12 @@ do_compile[noexec] = True
 # re-stripping them would only risk invalidating the vendor build.
 INHIBIT_PACKAGE_STRIP = "1"
 INHIBIT_SYSROOT_STRIP = True
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 
 # The wheels are shipped pre-stripped, but this skip is currently inert:
 # oe/package.py's process_split_and_strip_files() only walks for ELF files
 # (the code path that can raise already-stripped) when INHIBIT_PACKAGE_STRIP
-# and INHIBIT_PACKAGE_DEBUG_SPLIT are NOT both "1", and both are forced to "1"
+# and INHIBIT_PACKAGE_DEBUG_SPLIT are NOT both set, and both are forced on
 # above, so the walk never runs. Kept here as insurance in case a future
 # change unsets either INHIBIT_* above; if that happens, this is what stops
 # already-stripped from turning fatal. Note that "ldflags" and "rpaths" are
