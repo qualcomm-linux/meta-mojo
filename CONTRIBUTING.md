@@ -38,7 +38,7 @@ OpenEmbedded build with `kas-container`:
 kas-container build kas/base.yml:kas/qemuarm64.yml:kas/modular-license.yml
 ```
 
-`kas/modular-license.yml` accepts the Modular Community License Terms in
+`kas/modular-license.yml` accepts the MAX License terms in
 `licenses/LicenseRef-MAX-Platform-Software-License`; read them first. Without
 that fragment the Modular recipes and `mojo-image` are skipped as restricted.
 

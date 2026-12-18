@@ -7,10 +7,10 @@
 # layer does, for two independent reasons:
 #
 #   1. The wheel these recipes actually fetch is a separate artifact from the
-#      repo source and is still published under the proprietary Modular MAX
-#      Community License -- confirmed against mojo-compiler 1.1.0's own PyPI
-#      metadata. Open-sourcing compiler *development* did not relicense the
-#      binary *release*.
+#      repo source and is still published under the proprietary MAX License
+#      (formerly the Modular MAX Community License) -- confirmed against the
+#      mojo-compiler 1.3.0 wheel. Open-sourcing compiler *development* did not
+#      relicense the binary *release*.
 #   2. Modular's own build compiles that source by vendoring and building
 #      LLVM/MLIR from scratch via Bazel (bazel/public-patches/llvm_source.bzl,
 #      llvm_project.bzl) and registers toolchains only for linux_x86_64,

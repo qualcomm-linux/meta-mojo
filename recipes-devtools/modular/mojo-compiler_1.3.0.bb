@@ -19,7 +19,7 @@ require modular-common.inc
 
 inherit python3-dir
 
-LIC_FILES_CHKSUM = "file://mojo_compiler-${PV}.dist-info/METADATA;md5=96bf3ec4f44f23a599b987bca42b5b73"
+LIC_FILES_CHKSUM = "file://mojo_compiler-${PV}.dist-info/METADATA;md5=a50580e109c3bb7719982637f6be265b"
 
 # The manylinux wheels hardcode PT_INTERP = /lib64/ld-linux-x86-64.so.2, but
 # this distro enables usrmerge, so /lib64 does not exist and the loader lives
@@ -35,7 +35,7 @@ MODULAR_LOADER:aarch64 = "ld-linux-aarch64.so.1"
 MODULAR_LOADER ?= ""
 
 # Arch-independent companion wheel holding the precompiled stdlib.
-MOJO_LIBS_PV = "1.2.0"
+MOJO_LIBS_PV = "1.3.0"
 
 # bitbake decides how to unpack from the local filename and has no .whl case
 # (fetch2/__init__.py only matches .zip and .jar), so each wheel is downloaded
@@ -44,18 +44,18 @@ MOJO_LIBS_PV = "1.2.0"
 # do_unpack[depends] for any local filename ending .zip or .jar, so
 # unzip-native is staged rather than relying on a host tool.
 SRC_URI = " \
-    https://files.pythonhosted.org/packages/3d/bb/9602cbee467102584721c700dda8033af67c3888c6c8edb6f66275c1df74/mojo_compiler_mojo_libs-${MOJO_LIBS_PV}-py3-none-any.whl;downloadfilename=mojo_compiler_mojo_libs-${MOJO_LIBS_PV}-any.zip;name=mojolibs \
+    https://files.pythonhosted.org/packages/4e/6b/67d6df28fb28e47c6578166feae326815cfb70b766c49ec6388396b6f726/mojo_compiler_mojo_libs-${MOJO_LIBS_PV}-py3-none-any.whl;downloadfilename=mojo_compiler_mojo_libs-${MOJO_LIBS_PV}-any.zip;name=mojolibs \
     file://mojo-wrapper.sh \
 "
-SRC_URI[mojolibs.sha256sum] = "3d631f7e798c11d0029c4a892ebae1f5742751fac0c526af74b45a8ae07c3acb"
+SRC_URI[mojolibs.sha256sum] = "2ad093a25f83f4234d7f87ca036c8989e8f8ba85f92348bf05089f725a063287"
 
 # Per-arch wheels. Each uses its own name= so it can carry its own checksum
 # flag, and its own downloadfilename to avoid colliding in DL_DIR.
-SRC_URI:append:x86-64 = " https://files.pythonhosted.org/packages/54/8b/2758e8a2207793613d386f41e36f2bfd28837b157a659518c7b7474f7eb3/mojo_compiler-${PV}-py3-none-manylinux_2_34_x86_64.whl;downloadfilename=mojo_compiler-${PV}-x86_64.zip;name=compiler-x86-64"
-SRC_URI[compiler-x86-64.sha256sum] = "3ee34a3b26c6cccaa9523a0e8db8f67bea954497d782d97c9e61c3c4ecbdac7b"
+SRC_URI:append:x86-64 = " https://files.pythonhosted.org/packages/ed/41/b58cfd8b30d5a51fe2ea60ae94c3302e6e2a975684857d36b46546e40374/mojo_compiler-${PV}-py3-none-manylinux_2_34_x86_64.whl;downloadfilename=mojo_compiler-${PV}-x86_64.zip;name=compiler-x86-64"
+SRC_URI[compiler-x86-64.sha256sum] = "1859a7c7a5f1e428f87f067067307901668e4a47682f9511d3e7284d0e9c0535"
 
-SRC_URI:append:aarch64 = " https://files.pythonhosted.org/packages/62/c6/c716f593f140abf9cf40dd44a1b6a4745ead22cd3fd03cc856b024e6c799/mojo_compiler-${PV}-py3-none-manylinux_2_34_aarch64.whl;downloadfilename=mojo_compiler-${PV}-aarch64.zip;name=compiler-aarch64"
-SRC_URI[compiler-aarch64.sha256sum] = "72d6f8321a50136945598ab4b9874e9980bd03103bf93545444b4448919e48c9"
+SRC_URI:append:aarch64 = " https://files.pythonhosted.org/packages/31/23/477b8c2d7e1c60f621f21896f7af4b2917de3cbe2636097a85de10d86ee3/mojo_compiler-${PV}-py3-none-manylinux_2_34_aarch64.whl;downloadfilename=mojo_compiler-${PV}-aarch64.zip;name=compiler-aarch64"
+SRC_URI[compiler-aarch64.sha256sum] = "c51a39d83d2aead159e0bdc60d1f482e50d735636a80734e15a3dde0eef02a58"
 
 # All SRC_URI entries above are hash-path files.pythonhosted.org URLs, which
 # devtool's default upstream check cannot follow, so it reports

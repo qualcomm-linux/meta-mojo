@@ -11,7 +11,7 @@ LICENSE_FLAGS = "modular-community-license"
 
 # base.bbclass appends this to the skip message when a recipe is skipped for an
 # unaccepted LICENSE_FLAGS entry.
-LICENSE_FLAGS_DETAILS[modular-community-license] = "The Modular Platform binaries are proprietary and are redistributed under the Modular Community License Terms. Read licenses/LicenseRef-MAX-Platform-Software-License in meta-mojo, then add 'modular-community-license' to LICENSE_FLAGS_ACCEPTED to accept them."
+LICENSE_FLAGS_DETAILS[modular-community-license] = "The Modular Platform binaries are proprietary and are redistributed under the MAX License terms. Read licenses/LicenseRef-MAX-Platform-Software-License in meta-mojo, then add 'modular-community-license' to LICENSE_FLAGS_ACCEPTED to accept them."
 
 # LicenseRef-MAX-Platform-Software-License lives in this layer, not in oe-core's
 # common-licenses. Without this do_populate_lic cannot find it.
