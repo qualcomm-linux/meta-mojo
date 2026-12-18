@@ -16,8 +16,8 @@ require modular-common.inc
 # copies. Checksummed here alongside LICENSE so do_populate_lic records and
 # ships it in the license manifest.
 LIC_FILES_CHKSUM = " \
-    file://max-${PV}.dist-info/LICENSE;md5=34248e8d0cf7e9f966ace83e8acb25c2 \
-    file://max-${PV}.dist-info/Third-Party-Notices;md5=6480177cea174212086d0ab758017a13 \
+    file://max-${PV}.dist-info/LICENSE;md5=5986be967a59a3cfa6a56eac48171ab3 \
+    file://max-${PV}.dist-info/Third-Party-Notices;md5=a1862aae9c4bc569b3a18b9e19a8437b \
 "
 
 inherit python3-dir
@@ -30,10 +30,10 @@ inherit python3-dir
 # disappears from the recipe space for this build, and the user sees
 # "Nothing PROVIDES 'python3-max'" rather than an explicit error, unless they
 # run "bitbake-layers show-skipped".
-MAX_PYTHON_ABI = "cp314"
+MAX_PYTHON_ABI = "cp315"
 python () {
     abi = d.getVar("MAX_PYTHON_ABI")
-    # "cp314" -> "3.14": drop the "cp" prefix and reinsert the dot after the
+    # "cp315" -> "3.15": drop the "cp" prefix and reinsert the dot after the
     # (single-digit) major version.
     expected_basever = "%s.%s" % (abi[2], abi[3:])
     basever = d.getVar("PYTHON_BASEVERSION")
@@ -45,19 +45,19 @@ python () {
 }
 
 SRC_URI = ""
-SRC_URI:append:x86-64 = " https://files.pythonhosted.org/packages/3d/82/9bd4dcb806bf84a93f5ad9c1b24457a9d6c516de381fd72e9924560e9b4a/max-${PV}-${MAX_PYTHON_ABI}-${MAX_PYTHON_ABI}-manylinux_2_34_x86_64.whl;downloadfilename=max-${PV}-x86_64.zip;name=max-x86-64"
-SRC_URI[max-x86-64.sha256sum] = "3f07d019bc3fa9fea3d74ce763a151b4dcc60201e9689f42cb618c20f119d747"
+SRC_URI:append:x86-64 = " https://files.pythonhosted.org/packages/d1/44/9da7e84c9d83c809ea701982df8d4533c94dc8f276dfee92fcf7e085745c/max-${PV}-${MAX_PYTHON_ABI}-${MAX_PYTHON_ABI}-manylinux_2_34_x86_64.whl;downloadfilename=max-${PV}-x86_64.zip;name=max-x86-64"
+SRC_URI[max-x86-64.sha256sum] = "b21c1bba355a3183a515431bfe1ec5498b2941f6cceb57f37672c3e796290cb4"
 
-SRC_URI:append:aarch64 = " https://files.pythonhosted.org/packages/b4/80/4fdb65118e99e69e64f3048ff25bbffa7981e496d52dc2751b356d9d7043/max-${PV}-${MAX_PYTHON_ABI}-${MAX_PYTHON_ABI}-manylinux_2_34_aarch64.whl;downloadfilename=max-${PV}-aarch64.zip;name=max-aarch64"
-SRC_URI[max-aarch64.sha256sum] = "cb871ded9bda34c5e554c53fed4c7b41170166a4a87e73faccb8a6804292d8ee"
+SRC_URI:append:aarch64 = " https://files.pythonhosted.org/packages/c7/fb/67608870394d9a9e935dd6e4753d955489628a5c2c18491acfa77bb7ec29/max-${PV}-${MAX_PYTHON_ABI}-${MAX_PYTHON_ABI}-manylinux_2_34_aarch64.whl;downloadfilename=max-${PV}-aarch64.zip;name=max-aarch64"
+SRC_URI[max-aarch64.sha256sum] = "4f7b02632599c6be687f05d6b1f6f285fd181ea0b042ed3d3fdc295b7cee29a0"
 
 # All SRC_URI entries above are hash-path files.pythonhosted.org URLs, which
 # devtool's default upstream check cannot follow, so it reports
 # UNKNOWN_BROKEN. Point it at the PyPI simple index instead so
 # "devtool check-upgrade-status" actually works for this recipe. Anchored on
-# the cp314 tag to match the ABI this recipe actually fetches.
+# the cp315 tag to match the ABI this recipe actually fetches.
 UPSTREAM_CHECK_URI = "https://pypi.org/simple/max/"
-UPSTREAM_CHECK_REGEX = "max-(?P<pver>\d+(\.\d+)+)-cp314-cp314-manylinux"
+UPSTREAM_CHECK_REGEX = "max-(?P<pver>\d+(\.\d+)+)-cp315-cp315-manylinux"
 
 # Build-time dependency purely to stage max-core's and mojo-compiler's
 # pkgdata so package_do_shlibs can auto-derive sonames for the two compiled
@@ -110,7 +110,7 @@ FILES:${PN} += " \
 # mojo-compiler documents the analogous decision for its own console scripts.
 
 # exceptiongroup and taskgroup are intentionally absent: every import of them
-# is guarded by sys.version_info < (3, 11) and oe-core ships python3 3.14.
+# is guarded by sys.version_info < (3, 11) and oe-core ships python3 3.15.
 #
 # max-core, mojo-compiler and libstdc++ are also derived automatically from
 # the SONAMEs the two compiled extensions link directly; declared here as

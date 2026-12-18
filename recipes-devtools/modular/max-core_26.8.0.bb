@@ -14,19 +14,19 @@ require modular-common.inc
 # extras excluded in do_install below, max-shmem-libs is not packaged here.
 # This is simply the license checksum for whichever wheel this arch actually
 # fetches, so it must be split per arch rather than shared.
-LIC_FILES_CHKSUM:x86-64  = "file://max_core-${PV}.dist-info/METADATA;md5=b43308f72d0127922f0f9e885ef0a0c1"
-LIC_FILES_CHKSUM:aarch64 = "file://max_core-${PV}.dist-info/METADATA;md5=fe1ea86f955ebc454d1ba6dffdd0d2bf"
+LIC_FILES_CHKSUM:x86-64  = "file://max_core-${PV}.dist-info/METADATA;md5=ff54b22c311166a5bc06467e82213b9e"
+LIC_FILES_CHKSUM:aarch64 = "file://max_core-${PV}.dist-info/METADATA;md5=0f068d10410bfad4c1c87f4514e13e2e"
 
 SRC_URI = " \
-    https://files.pythonhosted.org/packages/17/90/0ba44cb7ea447591858118bb9a96a0c036ac5013d86e4bd8383f0940616a/max_mojo_libs-${PV}-py3-none-any.whl;downloadfilename=max_mojo_libs-${PV}-any.zip;name=maxmojolibs \
+    https://files.pythonhosted.org/packages/ec/50/38dd59f1a69857b232b924f033b4c96370889bcddf25eecf503a4915366d/max_mojo_libs-${PV}-py3-none-any.whl;downloadfilename=max_mojo_libs-${PV}-any.zip;name=maxmojolibs \
 "
-SRC_URI[maxmojolibs.sha256sum] = "c9eeaef01a19565b8467da9c6b7cd57fa787759ce5954140b0e031d095c630b9"
+SRC_URI[maxmojolibs.sha256sum] = "748b03b418f01dceda05fcf681ba6351d6dd1bdc90365997cd5b2e754119a87b"
 
-SRC_URI:append:x86-64 = " https://files.pythonhosted.org/packages/9e/c1/f39fe791b6fbb3cadaee5e7724dbfeb0a77ce93ff9e72c7910721388194b/max_core-${PV}-py3-none-manylinux_2_34_x86_64.whl;downloadfilename=max_core-${PV}-x86_64.zip;name=core-x86-64"
-SRC_URI[core-x86-64.sha256sum] = "59bd4c95b0e41ae1f006f65ab6e6270413b84a673b9ffc7fb6849eaf67c4119a"
+SRC_URI:append:x86-64 = " https://files.pythonhosted.org/packages/24/55/d0cf31ecad24e89841420ce431e0387aa847e87ec272985a93cd3da06803/max_core-${PV}-py3-none-manylinux_2_34_x86_64.whl;downloadfilename=max_core-${PV}-x86_64.zip;name=core-x86-64"
+SRC_URI[core-x86-64.sha256sum] = "169a2c9c31de25ec0ab6e84534d027ef9ba940567d56c82cc25ca8c925ff077c"
 
-SRC_URI:append:aarch64 = " https://files.pythonhosted.org/packages/9d/1b/a67463c6d75fdf63b23b13df1fb2ba643a02b7c6974554b5d09a6dac13da/max_core-${PV}-py3-none-manylinux_2_34_aarch64.whl;downloadfilename=max_core-${PV}-aarch64.zip;name=core-aarch64"
-SRC_URI[core-aarch64.sha256sum] = "f4a4c9551c40e1a6cecce2d6e97aef52985e7ad80170f342732cd5594946d0f2"
+SRC_URI:append:aarch64 = " https://files.pythonhosted.org/packages/c2/2a/92e46a746d091899786db61f6b9d4baac9c79b9f9cfaccfff55a2ec2731a/max_core-${PV}-py3-none-manylinux_2_34_aarch64.whl;downloadfilename=max_core-${PV}-aarch64.zip;name=core-aarch64"
+SRC_URI[core-aarch64.sha256sum] = "65c4fabd570ba1c849bdbd9d1ee78b1441b0ae02942bc45c5e4ece77d7ae3df8"
 
 # All SRC_URI entries above are hash-path files.pythonhosted.org URLs, which
 # devtool's default upstream check cannot follow, so it reports

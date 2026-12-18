@@ -78,8 +78,8 @@ mkdir -p "${DL_DIR}" "${SSTATE_DIR}" "${KAS_WORK_DIR}"
 Every Modular recipe, `packagegroup-mojo` and `mojo-image` carry
 `LICENSE_FLAGS = "modular-community-license"`. Without the opt-in they are
 skipped as restricted and `mojo-image` cannot be built. The opt-in lives in its
-own fragment, `kas/modular-license.yml`, which accepts the Modular Community
-License Terms in `licenses/LicenseRef-MAX-Platform-Software-License`.
+own fragment, `kas/modular-license.yml`, which accepts the MAX License terms
+in `licenses/LicenseRef-MAX-Platform-Software-License`.
 
 - Include `kas/modular-license.yml` only when the user has accepted those
   terms, or for CI-parity builds of this repository, where CI already includes

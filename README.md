@@ -13,8 +13,8 @@ and the samples — is MIT, per `COPYING.MIT`.
 
 The **binaries these recipes fetch** are proprietary. Modular publishes no
 source for the Mojo compiler or the MAX engine; the upstream Bazel build itself
-downloads prebuilt wheels. Redistribution is governed by the Modular Community
-License Terms in `licenses/LicenseRef-MAX-Platform-Software-License`. Nothing in
+downloads prebuilt wheels. Redistribution is governed by the MAX License terms
+in `licenses/LicenseRef-MAX-Platform-Software-License`. Nothing in
 this layer builds until you have read those terms and opted in:
 
 ```
